@@ -4,8 +4,32 @@ return {
         lazy = false, -- make sure we load this during startup if it is your main colorscheme
         priority = 1000, -- make sure to load this before all the other start plugins
         config = function()
+            require("tokyonight").setup({
+                on_highlights = function(hl)
+                    hl["@lsp.public.declaration.rust"] = { bold = true }
+                end,
+            })
             -- load the colorscheme here
             vim.cmd([[colorscheme tokyonight]])
+
+            -- Built-in @lsp.mod groups match one modifier, and `public` alone would
+            -- also style every use of the item, so combine it with `declaration` here.
+            vim.api.nvim_create_autocmd("LspTokenUpdate", {
+                group = vim.api.nvim_create_augroup("RustPublicDeclarationHighlight", { clear = true }),
+                pattern = "*.rs",
+                callback = function(args)
+                    local token = args.data.token
+                    if not (token.modifiers.public and token.modifiers.declaration) then
+                        return
+                    end
+                    vim.lsp.semantic_tokens.highlight_token(
+                        token,
+                        args.buf,
+                        args.data.client_id,
+                        "@lsp.public.declaration.rust"
+                    )
+                end,
+            })
         end,
     },
     {
