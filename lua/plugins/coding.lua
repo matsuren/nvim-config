@@ -238,7 +238,7 @@ return {
                     ]],
                 },
             })
-            vim.lsp.enable({ "typos_lsp", "ruff", "basedpyright", "biome", "jdtls" })
+            vim.lsp.enable({ "typos_lsp", "ruff", "basedpyright", "biome", "jdtls", "clangd" })
             local hostname = vim.uv.os_gethostname()
             if hostname == "ren-thinkpad" or hostname == "rkmb.local" then
                 vim.lsp.enable({ "gopls", "julials" })
