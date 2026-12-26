@@ -83,7 +83,7 @@ vim.keymap.set("n", "<leader>fs", builtin.lsp_document_symbols, { desc = "Find s
 vim.keymap.set("n", "<leader>fd", function()
     builtin.diagnostics({ bufnr = 0 })
 end, { desc = "Find diagnostics" })
-vim.keymap.set("n", "<leader>fn", ":Telescope notify<CR>", { desc = "Telescope notify" })
+vim.keymap.set("n", "<leader>fn", Snacks.picker.notifications, { desc = "Find notifications" })
 vim.keymap.set("n", "<leader>fa", ":Telescope resume<CR>", { desc = "Telescope resume (Again)" })
 
 --  File explore

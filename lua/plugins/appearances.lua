@@ -156,19 +156,6 @@ return {
         end,
     },
     {
-        "lukas-reineke/indent-blankline.nvim",
-        main = "ibl",
-        opts = {},
-        config = function()
-            local ibl = require("ibl")
-            ibl.setup({
-                scope = {
-                    enabled = false,
-                },
-            })
-        end,
-    },
-    {
         "catgoose/nvim-colorizer.lua",
         event = "BufReadPre",
         config = function()
@@ -198,17 +185,6 @@ return {
         dependencies = {
             -- if you lazy-load any plugin below, make sure to add proper `module="..."` entries
             "MunifTanjim/nui.nvim",
-            {
-                "rcarriga/nvim-notify",
-                config = function()
-                    require("notify").setup({
-                        max_width = 50,
-                        timeout = 1000,
-                        render = "wrapped-compact",
-                        stages = "fade",
-                    })
-                end,
-            },
         },
         config = function()
             require("noice").setup({

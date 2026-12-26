@@ -1,10 +1,15 @@
 return {
-    -- Large or minified files get the filetype "bigfile", so treesitter, ftplugins and most LSP servers do not start
     {
         "folke/snacks.nvim",
         lazy = false,
         priority = 1000,
-        opts = { bigfile = { size = 3 * 1024 * 1024 } },
+        opts = {
+            -- Large or minified files get the filetype "bigfile", so treesitter, ftplugins and most LSP servers do not start
+            bigfile = { size = 3 * 1024 * 1024 },
+            indent = { scope = { enabled = false } },
+            notifier = { timeout = 1000, width = { max = 50 } },
+            styles = { notification = { wo = { wrap = true } } },
+        },
     },
     -- REST request tool
     -- (optional) go install github.com/fullstorydev/grpcurl/cmd/grpcurl@latest
