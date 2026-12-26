@@ -87,7 +87,9 @@ vim.keymap.set("n", "<leader>fn", Snacks.picker.notifications, { desc = "Find no
 vim.keymap.set("n", "<leader>fa", ":Telescope resume<CR>", { desc = "Telescope resume (Again)" })
 
 --  File explore
-vim.keymap.set("n", "<leader>fe", "<Cmd>Neotree reveal toggle<CR>", { desc = "File explore" })
+vim.keymap.set("n", "<leader>fe", function()
+    Snacks.explorer({ hidden = true, layout = { layout = { width = 30, min_width = 30 } } })
+end, { desc = "File explore" })
 vim.keymap.set("n", "<leader>fo", "<Cmd>Oil --float<CR>", { desc = "Oil: Open parent directory" })
 
 -- LSP
