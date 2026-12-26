@@ -28,7 +28,7 @@ return {
         end,
     },
     {
-        "williamboman/mason.nvim",
+        "mason-org/mason.nvim",
         version = "^2.0.0",
         config = function()
             local configs = require("mason")
@@ -77,10 +77,8 @@ return {
     {
         "neovim/nvim-lspconfig",
         config = function()
-            local capabilities = vim.lsp.protocol.make_client_capabilities()
             -- PlatformIO setting
             vim.lsp.config("clangd", {
-                capabilities = capabilities,
                 cmd = {
                     "clangd",
                     "--background-index",
@@ -91,14 +89,12 @@ return {
                 filetypes = { "c", "cpp" },
             })
             vim.lsp.config("ruff", {
-                capabilities = capabilities,
                 on_attach = function(client, bufnr)
                     -- Disable hover in favor of Pyright
                     client.server_capabilities.hoverProvider = false
                 end,
             })
             vim.lsp.config("basedpyright", {
-                capabilities = capabilities,
                 settings = {
                     basedpyright = {
                         analysis = {
@@ -123,15 +119,7 @@ return {
                     },
                 },
             })
-            vim.lsp.config("biome", { capabilities = capabilities })
-            vim.lsp.config("typos_lsp", {})
-            vim.lsp.config("gopls", { capabilities = capabilities })
-            vim.lsp.config("zls", { capabilities = capabilities })
-            -- lspconfig.rust_analyzer.setup({ capabilities = capabilities }) -- rustaceanvim handle this part
-            -- lspconfig.jsonls.setup({ capabilities = capabilities })
-            vim.lsp.config("graphql", { capabilities = capabilities })
             vim.lsp.config("julials", {
-                capabilities = capabilities,
                 cmd = {
                     "julia",
                     "--startup-file=no",
@@ -145,6 +133,7 @@ return {
                     ]],
                 },
             })
+            -- Not rust_analyzer: rustaceanvim starts it.
             vim.lsp.enable({ "typos_lsp", "ruff", "basedpyright", "biome", "jdtls", "clangd" })
             local hostname = vim.uv.os_gethostname()
             if hostname == "ren-thinkpad" or hostname == "rkmb.local" then
