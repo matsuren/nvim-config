@@ -21,9 +21,8 @@ return {
             })
 
             vim.api.nvim_create_autocmd("FileType", {
-                group = vim.api.nvim_create_augroup("TreesitterAttach", { clear = true }),
-                callback = function(args)
-                    pcall(vim.treesitter.start, args.buf) -- fails if the language has no parser
+                callback = function()
+                    pcall(vim.treesitter.start) -- fails if the language has no parser
                 end,
             })
         end,
