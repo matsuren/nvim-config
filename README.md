@@ -1,5 +1,7 @@
 # nvim-config
 
+Requires Neovim 0.13 and the `tree-sitter` CLI (0.26.1 or later).
+
 
 ```
 # Backup current nvim config

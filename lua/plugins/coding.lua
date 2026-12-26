@@ -1,12 +1,10 @@
 return {
     {
         "nvim-treesitter/nvim-treesitter",
-        branch = "master",
+        branch = "main", -- needs the tree-sitter CLI to build parsers
         build = ":TSUpdate",
         dependencies = {
-            -- Pin to master: the default branch (main) needs nvim-treesitter main (Neovim 0.12+)
-            -- and ignores the `textobjects` options below, so af/if would not be mapped.
-            { "nvim-treesitter/nvim-treesitter-textobjects", branch = "master" },
+            { "nvim-treesitter/nvim-treesitter-textobjects", branch = "main" },
             {
                 "nvim-treesitter/nvim-treesitter-context",
                 opts = {
@@ -16,54 +14,34 @@ return {
             },
         },
         config = function()
-            local configs = require("nvim-treesitter.configs")
+            -- For other languages, run :TSInstall <language>. Not csv: the default syntax highlight is better.
+            -- stylua: ignore
+            require("nvim-treesitter").install({
+                "c", "lua", "vim", "vimdoc", "go", "cmake", "python", "rust", "javascript", "typescript", "html",
+                "arduino", "markdown", "markdown_inline", "json", "xml", "comment",
+            })
 
-            configs.setup({
-                ensure_installed = {
-                    "c",
-                    "lua",
-                    "vim",
-                    "vimdoc",
-                    "go",
-                    "cmake",
-                    "python",
-                    "rust",
-                    "javascript",
-                    "typescript",
-                    "html",
-                    "arduino",
-                    "markdown",
-                    "markdown_inline",
-                    "json",
-                    "xml",
-                    "comment",
-                },
-                auto_install = true,
-                sync_install = false,
-                highlight = {
-                    enable = true,
-                    disable = { "csv" }, -- default csv syntax highlight is better
-                },
-                indent = { enable = false }, -- Doesn't work for tsx
-                textobjects = {
-                    select = {
-                        enable = true,
-                        -- Automatically jump forward to textobj, similar to targets.vim
-                        lookahead = true,
-                        keymaps = {
-                            ["af"] = { query = "@function.outer", desc = "Select outer part of a function" },
-                            ["if"] = { query = "@function.inner", desc = "Select inner part of a function" },
-                            ["ac"] = { query = "@class.outer", desc = "Select outer part of a class" },
-                            ["ic"] = { query = "@class.inner", desc = "Select inner part of a class region" },
-                        },
-                    },
-                    swap = {
-                        enable = false,
-                    },
-                    move = {
-                        enable = false,
-                    },
-                },
+            -- Automatically jump forward to textobj, similar to targets.vim
+            require("nvim-treesitter-textobjects").setup({ select = { lookahead = true } })
+            local textobjects = {
+                ["af"] = { query = "@function.outer", desc = "Select outer part of a function" },
+                ["if"] = { query = "@function.inner", desc = "Select inner part of a function" },
+                ["ac"] = { query = "@class.outer", desc = "Select outer part of a class" },
+                ["ic"] = { query = "@class.inner", desc = "Select inner part of a class region" },
+            }
+
+            vim.api.nvim_create_autocmd("FileType", {
+                group = vim.api.nvim_create_augroup("TreesitterAttach", { clear = true }),
+                callback = function(args)
+                    if pcall(vim.treesitter.start, args.buf) then -- fails if the language has no parser
+                        -- Buffer-local, because vim-slime-cells maps ic and ac globally.
+                        for lhs, textobject in pairs(textobjects) do
+                            vim.keymap.set({ "x", "o" }, lhs, function()
+                                require("nvim-treesitter-textobjects.select").select_textobject(textobject.query)
+                            end, { buffer = args.buf, desc = textobject.desc })
+                        end
+                    end
+                end,
             })
         end,
     },
@@ -195,7 +173,7 @@ return {
                 group = vim.api.nvim_create_augroup("LspFoldingOverride", { clear = true }),
                 callback = function(args)
                     local client = vim.lsp.get_client_by_id(args.data.client_id)
-                    if client and client.supports_method("textDocument/foldingRange") then
+                    if client and client:supports_method("textDocument/foldingRange") then
                         vim.wo.foldmethod = "expr"
                         vim.wo.foldexpr = "v:lua.vim.lsp.foldexpr()"
                     end
@@ -223,7 +201,7 @@ return {
     },
     {
         "mrcjkb/rustaceanvim",
-        version = "^8", -- v9+ requires Neovim 0.12
+        version = "^9",
         lazy = false, -- This plugin is already lazy
         init = function()
             vim.g.rustaceanvim = {
@@ -235,33 +213,14 @@ return {
                             cargo = { targetDir = true },
                         },
                     },
-                    -- Neovim 0.11 doesn't implement workspace/diagnostic/refresh, so pull diagnostics
-                    -- ("inactive code") stay stale once rust-analyzer finishes (re)loading a project.
-                    -- Neovim 0.12 handles it natively: delete `capabilities` and `handlers` after upgrading.
                     -- rustaceanvim v6+ no longer adds nvim-cmp's completion capabilities by itself.
-                    capabilities = vim.tbl_deep_extend("force", require("cmp_nvim_lsp").default_capabilities(), {
-                        workspace = { diagnostics = { refreshSupport = true } },
-                    }),
-                    handlers = {
-                        ["workspace/diagnostic/refresh"] = function(_, _, ctx)
-                            local client = assert(vim.lsp.get_client_by_id(ctx.client_id))
-                            for _, bufnr in ipairs(vim.lsp.get_buffers_by_client_id(ctx.client_id)) do
-                                local params = { textDocument = vim.lsp.util.make_text_document_params(bufnr) }
-                                client:request("textDocument/diagnostic", params, nil, bufnr)
-                            end
-                            return vim.NIL
-                        end,
-                    },
+                    capabilities = require("cmp_nvim_lsp").default_capabilities(),
                 },
             }
             vim.api.nvim_create_user_command("RustFeatures", function(opts)
-                assert(vim.bo.filetype == "rust", ":RustFeatures needs a Rust buffer")
-                -- Assigned, not vim.lsp.config(name, cfg): that form deep-merges, so an empty list
-                -- wouldn't clear the previous one. rustaceanvim merges this in on every start.
-                vim.lsp.config["rust-analyzer"] = {
-                    default_settings = { ["rust-analyzer"] = { cargo = { features = opts.fargs } } },
-                }
-                vim.cmd.RustAnalyzer("restart")
+                assert(#vim.lsp.get_clients({ bufnr = 0, name = "rust-analyzer" }) > 0, "rust-analyzer is not running")
+                local settings = { cargo = { features = opts.fargs } }
+                vim.cmd.RustAnalyzer({ "config", vim.inspect(settings, { newline = " ", indent = "" }) })
                 local enabled = #opts.fargs > 0 and table.concat(opts.fargs, ", ") or "defaults only"
                 vim.notify("rust-analyzer features: " .. enabled)
             end, {
