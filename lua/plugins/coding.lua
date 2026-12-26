@@ -9,61 +9,14 @@ return {
             { "nvim-treesitter/nvim-treesitter-textobjects", branch = "master" },
             {
                 "nvim-treesitter/nvim-treesitter-context",
-                config = function()
-                    local function is_large_file(buf)
-                        local max_filesize = 3 * 1024 * 1024
-                        local ok, stats = pcall(vim.uv.fs_stat, vim.api.nvim_buf_get_name(buf))
-                        return ok and stats and stats.size > max_filesize
-                    end
-
-                    require("treesitter-context").setup({
-                        enable = true,
-                        max_lines = 2,
-                        min_window_height = 0,
-                        multiline_threshold = 20,
-                        trim_scope = "outer",
-                        mode = "cursor",
-                    })
-
-                    vim.api.nvim_create_autocmd("BufEnter", {
-                        callback = function(args)
-                            if is_large_file(args.buf) then
-                                pcall(vim.cmd, "TSContextDisable")
-                            else
-                                pcall(vim.cmd, "TSContextEnable")
-                            end
-                        end,
-                    })
-                end,
+                opts = {
+                    max_lines = 2,
+                    multiline_threshold = 20,
+                },
             },
         },
         config = function()
             local configs = require("nvim-treesitter.configs")
-
-            local max_filesize = 3 * 1024 * 1024 -- 3 MB
-
-            local function is_large_file(buf)
-                local name = vim.api.nvim_buf_get_name(buf)
-                if name == "" then
-                    return false
-                end
-
-                local ok, stat = pcall(vim.uv.fs_stat, name)
-                return ok and stat and stat.size > max_filesize
-            end
-
-            -- With treesitter highlighting on, matchparen costs ~10 ms per 1000 chars of line
-            -- on every bracket, so minified one-line bundles take seconds per cursor move.
-            local max_line_length = 3000
-
-            local function has_long_line(buf)
-                for _, line in ipairs(vim.api.nvim_buf_get_lines(buf, 0, -1, false)) do
-                    if #line > max_line_length then
-                        return true
-                    end
-                end
-                return false
-            end
 
             configs.setup({
                 ensure_installed = {
@@ -89,18 +42,12 @@ return {
                 sync_install = false,
                 highlight = {
                     enable = true,
-                    disable = function(lang, buf)
-                        -- default csv syntax highlight is better
-                        return lang == "csv" or is_large_file(buf) or has_long_line(buf)
-                    end,
+                    disable = { "csv" }, -- default csv syntax highlight is better
                 },
                 indent = { enable = false }, -- Doesn't work for tsx
                 textobjects = {
                     select = {
                         enable = true,
-                        disable = function(_, buf)
-                            return is_large_file(buf)
-                        end,
                         -- Automatically jump forward to textobj, similar to targets.vim
                         lookahead = true,
                         keymaps = {

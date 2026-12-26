@@ -52,44 +52,6 @@ vim.api.nvim_create_autocmd("FileType", {
     end,
 })
 
--- Handle large file
-vim.api.nvim_create_autocmd("BufReadPre", {
-    callback = function(args)
-        local name = vim.api.nvim_buf_get_name(args.buf)
-        if name == "" then
-            return
-        end
-        local ok, stat = pcall(vim.uv.fs_stat, name)
-        if ok and stat and stat.size > 3 * 1024 * 1024 then
-            -- Disable fold
-            vim.opt_local.foldmethod = "manual"
-            vim.opt_local.foldexpr = "0"
-            vim.opt_local.foldenable = false
-        end
-        if ok and stat and stat.size > 6 * 1024 * 1024 then
-            vim.b[args.buf].large_file = true
-            -- Disable nvim-cmp
-            require("cmp").setup.buffer({ enabled = false })
-        end
-        if ok and stat and stat.size > 20 * 1024 * 1024 then
-            -- Disable syntax highlighting
-            vim.cmd("syntax off")
-            -- Disable some other features
-            vim.cmd("set eventignore+=BufRead,BufEnter")
-        end
-    end,
-})
-
-vim.api.nvim_create_autocmd("BufWinEnter", {
-    callback = function(args)
-        if not vim.b[args.buf].large_file then
-            return
-        end
-        vim.opt_local.foldmethod = "manual"
-        vim.opt_local.foldexpr = "0"
-    end,
-})
-
 vim.api.nvim_create_augroup("custom_buffer", { clear = true })
 vim.api.nvim_create_autocmd("TextYankPost", {
     group = custom_buffer,
