@@ -4,7 +4,6 @@ return {
         branch = "main", -- needs the tree-sitter CLI to build parsers
         build = ":TSUpdate",
         dependencies = {
-            { "nvim-treesitter/nvim-treesitter-textobjects", branch = "main" },
             {
                 "nvim-treesitter/nvim-treesitter-context",
                 opts = {
@@ -21,26 +20,10 @@ return {
                 "arduino", "markdown", "markdown_inline", "json", "xml", "comment",
             })
 
-            -- Automatically jump forward to textobj, similar to targets.vim
-            require("nvim-treesitter-textobjects").setup({ select = { lookahead = true } })
-            local textobjects = {
-                ["af"] = { query = "@function.outer", desc = "Select outer part of a function" },
-                ["if"] = { query = "@function.inner", desc = "Select inner part of a function" },
-                ["ac"] = { query = "@class.outer", desc = "Select outer part of a class" },
-                ["ic"] = { query = "@class.inner", desc = "Select inner part of a class region" },
-            }
-
             vim.api.nvim_create_autocmd("FileType", {
                 group = vim.api.nvim_create_augroup("TreesitterAttach", { clear = true }),
                 callback = function(args)
-                    if pcall(vim.treesitter.start, args.buf) then -- fails if the language has no parser
-                        -- Buffer-local, because vim-slime-cells maps ic and ac globally.
-                        for lhs, textobject in pairs(textobjects) do
-                            vim.keymap.set({ "x", "o" }, lhs, function()
-                                require("nvim-treesitter-textobjects.select").select_textobject(textobject.query)
-                            end, { buffer = args.buf, desc = textobject.desc })
-                        end
-                    end
+                    pcall(vim.treesitter.start, args.buf) -- fails if the language has no parser
                 end,
             })
         end,
