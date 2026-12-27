@@ -1,3 +1,5 @@
+local search = { hidden = true, exclude = { ".cache", ".git", ".github" } }
+
 return {
     {
         "folke/snacks.nvim",
@@ -8,6 +10,11 @@ return {
             bigfile = { size = 3 * 1024 * 1024 },
             indent = { scope = { enabled = false } },
             notifier = { timeout = 1000, width = { max = 50 } },
+            picker = {
+                layout = { preset = "vertical" },
+                layouts = { vertical = { layout = { width = 0.9, height = 0.9 } } },
+                sources = { files = search, grep = search },
+            },
             styles = { notification = { wo = { wrap = true } } },
         },
     },

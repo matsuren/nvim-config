@@ -66,16 +66,6 @@ vim.api.nvim_create_autocmd("CursorHold", {
     command = "silent! checktime",
 })
 
--- Handle insert mode apearing issue
--- https://github.com/nvim-telescope/telescope.nvim/issues/2766
-vim.api.nvim_create_autocmd("WinLeave", {
-    callback = function()
-        if vim.bo.ft == "TelescopePrompt" and vim.fn.mode() == "i" then
-            vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Esc>", true, false, true), "i", false)
-        end
-    end,
-})
-
 -- -- Hover hint from https://github.com/neovim/nvim-lspconfig/wiki/UI-Customization#show-line-diagnostics-automatically-in-hover-window
 -- vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
 --     group = vim.api.nvim_create_augroup("float_diagnostic", { clear = true }),

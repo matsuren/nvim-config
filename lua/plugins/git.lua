@@ -58,9 +58,7 @@ return {
     {
         "NeogitOrg/neogit",
         dependencies = {
-            "nvim-lua/plenary.nvim",
             "dlyongemallo/diffview-plus.nvim",
-            "nvim-telescope/telescope.nvim",
         },
         config = function()
             local neogit = require("neogit")
