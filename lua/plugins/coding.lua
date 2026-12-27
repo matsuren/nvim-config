@@ -184,8 +184,8 @@ return {
                             cargo = { targetDir = true },
                         },
                     },
-                    -- rustaceanvim v6+ no longer adds nvim-cmp's completion capabilities by itself.
-                    capabilities = require("cmp_nvim_lsp").default_capabilities(),
+                    -- rustaceanvim doesn't add blink.cmp's completion capabilities by itself.
+                    capabilities = require("blink.cmp").get_lsp_capabilities(),
                 },
             }
             vim.api.nvim_create_user_command("RustFeatures", function(opts)
