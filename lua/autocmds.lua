@@ -52,9 +52,8 @@ vim.api.nvim_create_autocmd("FileType", {
     end,
 })
 
-vim.api.nvim_create_augroup("custom_buffer", { clear = true })
 vim.api.nvim_create_autocmd("TextYankPost", {
-    group = custom_buffer,
+    group = vim.api.nvim_create_augroup("custom_buffer", { clear = true }),
     pattern = "*",
     callback = function()
         vim.hl.hl_op({ timeout = 150 })

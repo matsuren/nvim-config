@@ -79,24 +79,19 @@ vim.keymap.set("n", "<leader>fo", "<Cmd>Oil --float<CR>", { desc = "Oil: Open pa
 vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Go definition" })
 vim.keymap.set("n", "gD", vim.lsp.buf.declaration, { desc = "Go declaration" })
 vim.keymap.set({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, { desc = "Code action" })
-vim.keymap.set({ "n", "v" }, "<leader>cf", function()
-    require("conform").format({ async = true }, function(err)
-        if not err then
-            local mode = vim.api.nvim_get_mode().mode
-            if vim.startswith(string.lower(mode), "v") then
-                vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Esc>", true, false, true), "n", true)
-            end
-        end
-    end)
-end, { desc = "Format code" })
-vim.keymap.set({ "n", "v" }, "<leader>cF", function()
-    require("conform").format({ formatters = { "injected" }, timeout_ms = 3000 })
+local function leave_visual_if_formatted(err)
     if not err then
         local mode = vim.api.nvim_get_mode().mode
         if vim.startswith(string.lower(mode), "v") then
             vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Esc>", true, false, true), "n", true)
         end
     end
+end
+vim.keymap.set({ "n", "v" }, "<leader>cf", function()
+    require("conform").format({ async = true }, leave_visual_if_formatted)
+end, { desc = "Format code" })
+vim.keymap.set({ "n", "v" }, "<leader>cF", function()
+    require("conform").format({ formatters = { "injected" }, timeout_ms = 3000 }, leave_visual_if_formatted)
 end, { desc = "Format code in injection" })
 local function toggle_inlay_hints()
     vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
