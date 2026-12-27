@@ -9,20 +9,4 @@ return {
     {
         "github/copilot.vim",
     },
-    {
-        "CopilotC-Nvim/CopilotChat.nvim",
-        dependencies = {
-            { "nvim-lua/plenary.nvim", branch = "master" },
-        },
-        build = "make tiktoken",
-        opts = {
-            mappings = {
-                -- unbind C-l to reset chat
-                reset = {
-                    normal = "",
-                    insert = "",
-                },
-            },
-        },
-    },
 }
