@@ -61,11 +61,6 @@ vim.api.nvim_create_autocmd("TextYankPost", {
     end,
 })
 
-vim.api.nvim_create_autocmd("CursorHold", {
-    pattern = "*",
-    command = "silent! checktime",
-})
-
 -- -- Hover hint from https://github.com/neovim/nvim-lspconfig/wiki/UI-Customization#show-line-diagnostics-automatically-in-hover-window
 -- vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
 --     group = vim.api.nvim_create_augroup("float_diagnostic", { clear = true }),

@@ -41,23 +41,10 @@ vim.keymap.set("i", "<C-Left>", "<C-o>b", { noremap = true, silent = true })
 vim.keymap.set("v", "<C-Right>", "e", { noremap = true, silent = true })
 vim.keymap.set("v", "<C-Left>", "b", { noremap = true, silent = true })
 
--- vim-unimpaired like keymapping
--- Navigate Quickfix List
-vim.keymap.set("n", "[q", ":cprevious<CR>", { silent = true, noremap = true, desc = "Previous quickfix item" })
-vim.keymap.set("n", "]q", ":cnext<CR>", { silent = true, noremap = true, desc = "Next quickfix item" })
+-- Older and newer quickfix lists
 vim.keymap.set("n", "[Q", ":colder<CR>", { silent = true, noremap = true, desc = "Older quickfix list" })
 vim.keymap.set("n", "]Q", ":cnewer<CR>", { silent = true, noremap = true, desc = "Newer quickfix list" })
--- Navigate Location List
-vim.keymap.set("n", "[l", ":lprevious<CR>", { silent = true, noremap = true, desc = "Previous location list item" })
-vim.keymap.set("n", "]l", ":lnext<CR>", { silent = true, noremap = true, desc = "Next location list item" })
-vim.keymap.set("n", "[L", ":lfirst<CR>", { silent = true, noremap = true, desc = "First location list item" })
-vim.keymap.set("n", "]L", ":llast<CR>", { silent = true, noremap = true, desc = "Last location list item" })
--- Navigate Buffers
-vim.keymap.set("n", "[b", ":bprevious<CR>", { silent = true, noremap = true, desc = "Previous buffer" })
-vim.keymap.set("n", "]b", ":bnext<CR>", { silent = true, noremap = true, desc = "Next buffer" })
-vim.keymap.set("n", "[B", ":bfirst<CR>", { silent = true, noremap = true, desc = "First buffer" })
-vim.keymap.set("n", "]B", ":blast<CR>", { silent = true, noremap = true, desc = "Last buffer" })
--- Navigate Tabs
+-- Navigate tabs. The default keys move between tags
 vim.keymap.set("n", "[t", ":tabprevious<CR>", { silent = true, noremap = true, desc = "Previous tab" })
 vim.keymap.set("n", "]t", ":tabnext<CR>", { silent = true, noremap = true, desc = "Next tab" })
 vim.keymap.set("n", "[T", ":tabfirst<CR>", { silent = true, noremap = true, desc = "First tab" })
