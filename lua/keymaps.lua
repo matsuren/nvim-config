@@ -156,6 +156,12 @@ vim.keymap.set("n", "<leader>hw", gitsigns.toggle_word_diff, { desc = "Toggle wo
 -- Git
 vim.keymap.set("n", "<leader>cd", "<Cmd>Git -c pager.diff=delta diff %<CR>", { desc = "Git diff using delta" })
 vim.keymap.set("n", "<leader>cD", "<Cmd>DiffviewOpen<CR>", { desc = "Git diffview (:DiffviewOpen)" })
+vim.keymap.set(
+    "n",
+    "<leader>cm",
+    "<Cmd>DiffviewOpen origin/main...HEAD --imply-local<CR>",
+    { desc = "Review branch against origin/main" }
+)
 vim.keymap.set("n", "<leader>cg", "<Cmd>Neogit<CR>", { desc = "Git status with neogit" })
 vim.keymap.set("n", "<leader>cl", "<Cmd>0Gclog<CR>", { desc = "Git log for current file" })
 vim.keymap.set("n", "<leader>cL", function()
