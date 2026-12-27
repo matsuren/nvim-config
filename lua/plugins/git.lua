@@ -48,7 +48,7 @@ return {
         end,
     },
     {
-        "sindrets/diffview.nvim",
+        "dlyongemallo/diffview-plus.nvim",
         config = function()
             require("diffview").setup({
                 enhanced_diff_hl = true, -- See |diffview-config-enhanced_diff_hl|
@@ -59,7 +59,7 @@ return {
         "NeogitOrg/neogit",
         dependencies = {
             "nvim-lua/plenary.nvim",
-            "sindrets/diffview.nvim",
+            "dlyongemallo/diffview-plus.nvim",
             "nvim-telescope/telescope.nvim",
         },
         config = function()
