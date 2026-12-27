@@ -13,7 +13,7 @@ return {
             picker = {
                 layout = { preset = "vertical" },
                 layouts = { vertical = { layout = { width = 0.9, height = 0.9 } } },
-                sources = { files = search, grep = search },
+                sources = { files = search, grep = search, grep_word = search },
             },
             styles = { notification = { wo = { wrap = true } } },
         },

@@ -54,6 +54,7 @@ vim.keymap.set("n", "]T", ":tablast<CR>", { silent = true, noremap = true, desc 
 vim.keymap.set("n", "<leader>ff", Snacks.picker.files, { desc = "Find files" })
 vim.keymap.set("n", "<leader>fF", Snacks.picker.smart, { desc = "Find frequency used files" })
 vim.keymap.set("n", "<leader>fg", Snacks.picker.grep, { desc = "Live grep with args (text -- -tpy)" })
+vim.keymap.set({ "n", "x" }, "<leader>fw", Snacks.picker.grep_word, { desc = "Find word or selection" })
 vim.keymap.set("n", "<leader>fb", Snacks.picker.buffers, { desc = "Find buffers" })
 vim.keymap.set("n", "<leader>fr", Snacks.picker.recent, { desc = "Recently open files" })
 vim.keymap.set("n", "<leader>fj", Snacks.picker.jumps, { desc = "Find jumplist" })
@@ -65,8 +66,12 @@ vim.keymap.set("n", "<leader>fh", Snacks.picker.help, { desc = "Find help tags" 
 vim.keymap.set("n", "<leader>fq", Snacks.picker.qflist, { desc = "Find quickfix" })
 vim.keymap.set("n", "<leader>fl", Snacks.picker.loclist, { desc = "Find loclist" })
 vim.keymap.set("n", "<leader>fs", Snacks.picker.lsp_symbols, { desc = "Find symbols via lsp" })
+vim.keymap.set("n", "<leader>fS", Snacks.picker.lsp_workspace_symbols, { desc = "Find symbols in project via lsp" })
 vim.keymap.set("n", "<leader>fd", Snacks.picker.diagnostics_buffer, { desc = "Find diagnostics" })
+vim.keymap.set("n", "<leader>fD", Snacks.picker.diagnostics, { desc = "Find diagnostics in all open files" })
 vim.keymap.set("n", "<leader>fn", Snacks.picker.notifications, { desc = "Find notifications" })
+vim.keymap.set("n", "<leader>fu", Snacks.picker.undo, { desc = "Find undo history" })
+vim.keymap.set("n", "<leader>fk", Snacks.picker.keymaps, { desc = "Find keymaps" })
 vim.keymap.set("n", "<leader>fa", Snacks.picker.resume, { desc = "Resume last picker (Again)" })
 
 --  File explore
@@ -78,6 +83,7 @@ vim.keymap.set("n", "<leader>fo", "<Cmd>Oil --float<CR>", { desc = "Oil: Open pa
 -- LSP
 vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Go definition" })
 vim.keymap.set("n", "gD", vim.lsp.buf.declaration, { desc = "Go declaration" })
+vim.keymap.set("n", "grr", Snacks.picker.lsp_references, { desc = "Find references" })
 vim.keymap.set({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, { desc = "Code action" })
 local function leave_visual_if_formatted(err)
     if not err then
