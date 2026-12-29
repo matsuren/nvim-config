@@ -85,7 +85,6 @@ vim.keymap.set("n", "<leader>fo", "<Cmd>Oil --float<CR>", { desc = "Oil: Open pa
 vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Go definition" })
 vim.keymap.set("n", "gD", vim.lsp.buf.declaration, { desc = "Go declaration" })
 vim.keymap.set("n", "grr", Snacks.picker.lsp_references, { desc = "Find references" })
-vim.keymap.set({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, { desc = "Code action" })
 local function leave_visual_if_formatted(err)
     if not err then
         local mode = vim.api.nvim_get_mode().mode
@@ -112,7 +111,6 @@ local function insert_inlay_hints()
     end
 end
 vim.keymap.set("v", "<leader>ci", insert_inlay_hints, { desc = "Insert inlay hint into buffer" })
-vim.keymap.set("n", "<leader>cr", vim.lsp.buf.rename, { desc = "Rename symbol" })
 vim.keymap.set("n", "<leader>co", "<cmd>AerialToggle!<CR>", { desc = "Toggle outline" })
 vim.keymap.set("n", "<leader>cO", function()
     vim.b.aerial_backends = { "lsp" }
