@@ -49,6 +49,17 @@ return {
     },
     {
         "dlyongemallo/diffview-plus.nvim",
+        -- The commands that open a view; the others need an open view
+        cmd = {
+            "DiffviewOpen",
+            "DiffviewToggle",
+            "DiffviewFileHistory",
+            "DiffviewDiffFiles",
+            "DiffviewDiffDirs",
+            "DiffviewMergeFiles",
+            "DiffviewWorktreeOverview",
+            "DiffviewLog",
+        },
         config = function()
             require("diffview").setup({
                 enhanced_diff_hl = true, -- See |diffview-config-enhanced_diff_hl|
@@ -57,6 +68,7 @@ return {
     },
     {
         "NeogitOrg/neogit",
+        cmd = { "Neogit", "NeogitCommit", "NeogitLogCurrent", "NeogitResetState" },
         dependencies = {
             "dlyongemallo/diffview-plus.nvim",
         },
