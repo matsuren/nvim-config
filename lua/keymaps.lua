@@ -16,6 +16,13 @@ vim.keymap.set("v", "<F1>", "<Nop>", { silent = true })
 -- Disable quit action
 vim.keymap.set("n", "<C-w>q", "<C-w>c", { noremap = true })
 
+-- Move between windows. In tmux, vim-tmux-navigator sets these keys
+if not vim.env.TMUX then
+    for _, key in ipairs({ "h", "j", "k", "l" }) do
+        vim.keymap.set("n", "<C-" .. key .. ">", "<C-w>" .. key)
+    end
+end
+
 -- Readline/Emacs-style cursor movement in command mode
 vim.keymap.set("c", "<C-a>", "<Home>", { noremap = true })
 vim.keymap.set("c", "<C-e>", "<End>", { noremap = true })
