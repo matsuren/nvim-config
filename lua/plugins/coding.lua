@@ -26,6 +26,7 @@ return {
                     if vim.bo.filetype == "python" then
                         -- treesitter turns it off, but Python indent needs it to skip brackets in comments and strings
                         vim.bo.syntax = "ON"
+                        vim.cmd.syntax("clear pythonTodo") -- its background shows under the treesitter color
                     end
                 end,
             })
