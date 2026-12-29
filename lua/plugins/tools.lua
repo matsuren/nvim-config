@@ -14,6 +14,12 @@ return {
                 layout = { preset = "vertical" },
                 layouts = { vertical = { layout = { width = 0.9, height = 0.9 } } },
                 sources = { files = search, grep = search, grep_word = search },
+                -- Show the path in the preview title, not only the file name
+                preview = function(ctx)
+                    local path = Snacks.picker.util.path(ctx.item)
+                    ctx.item.preview_title = ctx.item.title or path and vim.fn.fnamemodify(path, ":~:.")
+                    return Snacks.picker.preview.file(ctx)
+                end,
             },
             styles = { notification = { wo = { wrap = true } } },
         },
