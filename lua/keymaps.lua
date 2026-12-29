@@ -18,6 +18,8 @@ vim.keymap.set("n", "<C-w>q", "<C-w>c", { noremap = true })
 
 -- Move between windows. In tmux, vim-tmux-navigator sets these keys
 if not vim.env.TMUX then
+    -- <Esc> takes over the default <C-l> action: clear search highlight and multiple cursors
+    vim.keymap.set("n", "<Esc>", vim.fn.maparg("<C-l>", "n"))
     for _, key in ipairs({ "h", "j", "k", "l" }) do
         vim.keymap.set("n", "<C-" .. key .. ">", "<C-w>" .. key)
     end
