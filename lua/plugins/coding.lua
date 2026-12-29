@@ -23,6 +23,10 @@ return {
             vim.api.nvim_create_autocmd("FileType", {
                 callback = function()
                     pcall(vim.treesitter.start) -- fails if the language has no parser
+                    if vim.bo.filetype == "python" then
+                        -- treesitter turns it off, but Python indent needs it to skip brackets in comments and strings
+                        vim.bo.syntax = "ON"
+                    end
                 end,
             })
         end,
