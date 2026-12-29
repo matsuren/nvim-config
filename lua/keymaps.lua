@@ -85,6 +85,9 @@ vim.keymap.set("n", "<leader>fo", "<Cmd>Oil --float<CR>", { desc = "Oil: Open pa
 vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Go definition" })
 vim.keymap.set("n", "gD", vim.lsp.buf.declaration, { desc = "Go declaration" })
 vim.keymap.set("n", "grr", Snacks.picker.lsp_references, { desc = "Find references" })
+-- Not the Snacks pickers: they list nothing until folke/snacks.nvim#3031 is fixed
+vim.keymap.set("n", "grc", "<Cmd>Trouble lsp_incoming_calls toggle focus=true<CR>", { desc = "Find callers" })
+vim.keymap.set("n", "gro", "<Cmd>Trouble lsp_outgoing_calls toggle focus=true<CR>", { desc = "Find outgoing calls" })
 local function leave_visual_if_formatted(err)
     if not err then
         local mode = vim.api.nvim_get_mode().mode
