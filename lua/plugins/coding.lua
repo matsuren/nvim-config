@@ -58,9 +58,7 @@ return {
         config = function()
             require("mason-lspconfig").setup({
                 automatic_enable = false,
-                ensure_installed = {
-                    "typos_lsp",
-                },
+                ensure_installed = { "typos_lsp", "ty" },
             })
         end,
     },
@@ -93,33 +91,20 @@ return {
                 filetypes = { "c", "cpp" },
             })
             vim.lsp.config("ruff", {
+                init_options = {
+                    settings = {
+                        lint = { ignore = { "F821", "F823" } }, -- ty reports these too, and its error has the import action
+                    },
+                },
                 on_attach = function(client, bufnr)
-                    -- Disable hover in favor of Pyright
+                    -- Disable hover in favor of ty
                     client.server_capabilities.hoverProvider = false
                 end,
             })
-            vim.lsp.config("basedpyright", {
+            vim.lsp.config("ty", {
                 settings = {
-                    basedpyright = {
-                        analysis = {
-                            -- Ignore all files for analysis to exclusively use Ruff for linting
-                            ignore = { "*" },
-                            --
-                            typeCheckingMode = "off", -- "off", "basic", "standard", "strict", "recommended", "all"
-                            autoImportCompletions = false,
-                            diagnosticSeverityOverrides = {
-                                reportTypeCommentUsage = "none",
-                                -- Use ruff instead of the following
-                                reportUnusedImport = "none",
-                                reportUnusedVariable = "none",
-                            },
-                            inlayHints = {
-                                variableTypes = true,
-                                functionReturnTypes = true,
-                                pytestParameters = true,
-                                callArgumentNames = true,
-                            },
-                        },
+                    ty = {
+                        completions = { autoImport = false },
                     },
                 },
             })
@@ -138,7 +123,7 @@ return {
                 },
             })
             -- Not rust_analyzer: rustaceanvim starts it.
-            vim.lsp.enable({ "typos_lsp", "ruff", "basedpyright", "biome", "jdtls", "clangd" })
+            vim.lsp.enable({ "typos_lsp", "ruff", "ty", "biome", "jdtls", "clangd" })
             local hostname = vim.uv.os_gethostname()
             if hostname == "ren-thinkpad" or hostname == "rkmb.local" then
                 vim.lsp.enable({ "gopls", "julials" })
