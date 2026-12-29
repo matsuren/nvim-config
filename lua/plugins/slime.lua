@@ -1,6 +1,15 @@
+local repl_filetypes = { "python", "julia", "haskell" }
+
 return {
     "jpalardy/vim-slime",
     dependencies = { "akinsho/toggleterm.nvim", "Klafyvel/vim-slime-cells" },
+    -- Load on the first use only: vim-slime-cells scans the whole buffer on each typed character
+    cmd = { "SlimeConfig", "SlimeInsertCell" },
+    keys = {
+        { "<leader>ro", ft = repl_filetypes, desc = "Open REPL" },
+        { "<leader>rJ", ft = { "python", "julia" }, desc = "Jupyter terminal + browser (auto setup)" },
+        { "<leader>ij", ft = { "python", "julia" }, desc = "Jupyter terminal + browser viewer" },
+    },
     init = function()
         vim.g.slime_target = "neovim"
         vim.g.slime_no_mappings = 1
@@ -88,7 +97,7 @@ return {
 
         vim.api.nvim_create_autocmd("FileType", {
             group = vim.api.nvim_create_augroup("SlimeRepl", { clear = true }),
-            pattern = { "python", "julia", "haskell" },
+            pattern = repl_filetypes,
             callback = function(event)
                 local filetype = vim.bo[event.buf].filetype
                 local terminal = terminals[filetype]
@@ -183,5 +192,13 @@ return {
                 end)
             end,
         })
+        -- The buffers that are open now had their FileType event before this plugin loaded
+        for _, buffer in ipairs(vim.api.nvim_list_bufs()) do
+            local filetype = vim.bo[buffer].filetype
+            if vim.tbl_contains(repl_filetypes, filetype) then
+                vim.cmd.runtime("ftplugin/" .. filetype .. "/slime.vim") -- how vim-slime sends indented code
+                vim.api.nvim_exec_autocmds("FileType", { group = "SlimeRepl", buffer = buffer })
+            end
+        end
     end,
 }
