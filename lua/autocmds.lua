@@ -14,11 +14,11 @@ vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
 
 -- Keymap for filetype
 -- Kulala
-local kulala = require("kulala")
 -- Set keymaps only for HTTP and REST filetypes
 vim.api.nvim_create_autocmd("FileType", {
     pattern = { "http", "rest" },
     callback = function()
+        local kulala = require("kulala") -- here, so that kulala loads for these files only
         vim.keymap.set("n", "<leader>rb", kulala.scratchpad, { desc = "Open scratchpad", buffer = true })
         vim.keymap.set("n", "<leader>ro", kulala.open, { desc = "Open kulala", buffer = true })
         vim.keymap.set("n", "<leader>rt", kulala.toggle_view, { desc = "Toggle headers/body", buffer = true })
