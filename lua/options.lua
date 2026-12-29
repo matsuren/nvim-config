@@ -25,6 +25,8 @@ local options = {
     signcolumn = "yes:1",
     -- Limit max number of completion items
     pumheight = 12,
+    -- Border of floating windows, such as the completion menu
+    winborder = "rounded",
     splitright = true,
     -- Fold
     foldmethod = "expr",
