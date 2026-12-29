@@ -7,6 +7,8 @@ return {
             require("tokyonight").setup({
                 on_highlights = function(hl)
                     hl["@lsp.public.declaration.rust"] = { bold = true }
+                    -- ty marks every string, which hides the treesitter colors inside: docstrings, TODO, and \n
+                    hl["@lsp.type.string.python"] = {}
                 end,
             })
             -- load the colorscheme here
